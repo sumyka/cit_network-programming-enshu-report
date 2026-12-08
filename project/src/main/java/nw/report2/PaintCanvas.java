@@ -88,6 +88,10 @@ public class PaintCanvas extends JPanel implements MouseListener,
         } else if(e.getSource() == p4.clearBtn){ // クリアボタン
             objList.clear();
             repaint();
+        } else if(e.getSource() == p4.undoBtn) { // 元に戻すボタン
+            if(objList.size() <= 0) return;
+            objList.remove(objList.size() - 1);
+            repaint();
         }
     }
 
