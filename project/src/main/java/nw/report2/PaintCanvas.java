@@ -42,8 +42,19 @@ public class PaintCanvas extends JPanel implements MouseListener,
             mode = 2;
             obj = new Line();
         }
-        if(obj != null){
+        
+        if(obj != null) {
             obj.moveto(x,y);
+
+            if(p4.blackBtn.isSelected()){ // 黒
+                obj.setColor(Color.BLACK);
+            } else if(p4.redBtn.isSelected()){ // 赤
+                obj.setColor(Color.RED);
+            } else if(p4.blueBtn.isSelected()){ // 青
+                obj.setColor(Color.BLUE);
+            } else if(p4.greenBtn.isSelected()){ // 緑
+                obj.setColor(Color.GREEN);
+            }
         }
         repaint();
     }

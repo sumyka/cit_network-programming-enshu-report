@@ -10,6 +10,9 @@ public class Paint4 extends JFrame {
     ButtonGroup bg;
     JRadioButton r1, r2, r3, r4;
 
+    ButtonGroup colorBg;
+    JRadioButton blackBtn, redBtn, blueBtn, greenBtn;
+
     public static void main(String[] args) {
         Paint4 p = new Paint4();
         PaintCanvas canvas;
@@ -34,6 +37,17 @@ public class Paint4 extends JFrame {
         p.bg.add(p.r3);
         p.bg.add(p.r4);
 
+        p.blackBtn = new JRadioButton("黒",true);
+        p.redBtn = new JRadioButton("赤");
+        p.blueBtn = new JRadioButton("青");
+        p.greenBtn = new JRadioButton("緑");
+
+        p.colorBg = new ButtonGroup();
+        p.colorBg.add(p.blackBtn);
+        p.colorBg.add(p.redBtn);
+        p.colorBg.add(p.blueBtn);
+        p.colorBg.add(p.greenBtn);
+
         p.clearBtn = new JButton("消去");
         p.endBtn = new JButton("終了");
         p.undoBtn = new JButton("元に戻す");
@@ -46,10 +60,17 @@ public class Paint4 extends JFrame {
         toolBar.add(p.r2);
         toolBar.add(p.r3);
         toolBar.add(p.r4);
+        
         toolBar.addSeparator(new Dimension(0,200));
         toolBar.add(p.clearBtn);
         toolBar.add(p.endBtn);
         toolBar.add(p.undoBtn);
+        
+        toolBar.addSeparator(new Dimension(0, 20));
+        toolBar.add(p.blackBtn);
+        toolBar.add(p.redBtn);
+        toolBar.add(p.blueBtn);
+        toolBar.add(p.greenBtn);
 
         p.getContentPane().add(toolBar, BorderLayout.EAST);
         p.getContentPane().add(canvas, BorderLayout.CENTER);

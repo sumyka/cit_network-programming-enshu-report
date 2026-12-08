@@ -15,4 +15,8 @@ public class Figure extends Coord {
         this.w = w;
         this.h = h;
     }
+
+    public void setColor(Color c){
+        color = c;
+    }
 }
