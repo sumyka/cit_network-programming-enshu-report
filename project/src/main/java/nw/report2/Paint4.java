@@ -7,6 +7,7 @@ public class Paint4 extends JFrame {
     JButton clearBtn;
     JButton endBtn;
     JButton undoBtn;
+    JButton redoBtn;
     ButtonGroup bg;
     JRadioButton r1, r2, r3, r4;
 
@@ -51,10 +52,12 @@ public class Paint4 extends JFrame {
         p.clearBtn = new JButton("消去");
         p.endBtn = new JButton("終了");
         p.undoBtn = new JButton("元に戻す");
+        p.redoBtn = new JButton("やり直し");
 
         p.clearBtn.addActionListener(canvas);
         p.endBtn.addActionListener(canvas);
         p.undoBtn .addActionListener(canvas);
+        p.redoBtn .addActionListener(canvas);
 
         toolBar.add(p.r1);
         toolBar.add(p.r2);
@@ -65,7 +68,8 @@ public class Paint4 extends JFrame {
         toolBar.add(p.clearBtn);
         toolBar.add(p.endBtn);
         toolBar.add(p.undoBtn);
-        
+        toolBar.add(p.redoBtn);
+
         toolBar.addSeparator(new Dimension(0, 20));
         toolBar.add(p.blackBtn);
         toolBar.add(p.redBtn);

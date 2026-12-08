@@ -14,11 +14,13 @@ public class PaintCanvas extends JPanel implements MouseListener,
     double x, y;
     Paint4 p4;
     ArrayList<Figure> objList; // 描画する全オブジェクトを管理する
+    ArrayList<Figure> redoList; // 元に戻すためのオブジェクトを管理する
     int mode = 0;
 
     PaintCanvas(Paint4 p, String fname) {
         this.p4 = p;
         objList = new ArrayList<Figure>();
+        redoList = new ArrayList<Figure>();
         addMouseListener(this);
         addMouseMotionListener(this);
         if(fname != null) load(fname);
@@ -81,6 +83,7 @@ public class PaintCanvas extends JPanel implements MouseListener,
         else if(mode == 2) obj.setWH(x - obj.x, y - obj.y);
         if(mode >= 1){
             objList.add(obj);
+            redoList.clear(); // redoList をクリア
             obj = null;
         }
         mode = 0;
@@ -98,10 +101,15 @@ public class PaintCanvas extends JPanel implements MouseListener,
             System.exit(0);
         } else if(e.getSource() == p4.clearBtn){ // クリアボタン
             objList.clear();
+            redoList.clear();
             repaint();
         } else if(e.getSource() == p4.undoBtn) { // 元に戻すボタン
             if(objList.size() <= 0) return;
-            objList.remove(objList.size() - 1);
+            redoList.add(objList.remove(objList.size() - 1));
+            repaint();
+        } else if(e.getSource() == p4.redoBtn) { // やり直しボタン
+            if(redoList.size() <= 0) return;
+            objList.add(redoList.remove(redoList.size() - 1));
             repaint();
         }
     }
@@ -134,6 +142,7 @@ public class PaintCanvas extends JPanel implements MouseListener,
             FileInputStream fis = new FileInputStream(fname);
             ObjectInputStream ois = new ObjectInputStream(fis);
             objList = (ArrayList<Figure>)ois.readObject();
+            redoList.clear(); // redoList をクリア
             ois.close();
             fis.close();
         } catch(IOException e){ e.printStackTrace();
