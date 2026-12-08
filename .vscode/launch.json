@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Paint4",
+            "request": "launch",
+            "mainClass": "nw.report2.Paint4",
+            "projectName": "project"
+        },
+        {
+            "type": "java",
             "name": "Paint2",
             "request": "launch",
             "mainClass": "nw.report.Paint2",
