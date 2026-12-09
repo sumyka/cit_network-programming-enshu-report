@@ -9,7 +9,7 @@ public class Paint4 extends JFrame {
     JButton undoBtn;
     JButton redoBtn;
     ButtonGroup bg;
-    JRadioButton r1, r2, r3, r4;
+    JRadioButton r1, r2, r3, r4, r5;
 
     ButtonGroup colorBg;
     JRadioButton blackBtn, redBtn, blueBtn, greenBtn;
@@ -32,12 +32,13 @@ public class Paint4 extends JFrame {
         p.r2 = new JRadioButton("円");
         p.r3 = new JRadioButton("四角");
         p.r4 = new JRadioButton("線");
+        p.r5 = new JRadioButton("楕円");
         p.bg = new ButtonGroup();
         p.bg.add(p.r1);
         p.bg.add(p.r2);
         p.bg.add(p.r3);
         p.bg.add(p.r4);
-
+        p.bg.add(p.r5);
         p.blackBtn = new JRadioButton("黒",true);
         p.redBtn = new JRadioButton("赤");
         p.blueBtn = new JRadioButton("青");
@@ -63,6 +64,7 @@ public class Paint4 extends JFrame {
         toolBar.add(p.r2);
         toolBar.add(p.r3);
         toolBar.add(p.r4);
+        toolBar.add(p.r5);
         
         toolBar.addSeparator(new Dimension(0,200));
         toolBar.add(p.clearBtn);
