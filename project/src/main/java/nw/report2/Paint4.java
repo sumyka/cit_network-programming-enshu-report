@@ -9,7 +9,8 @@ public class Paint4 extends JFrame {
     JButton undoBtn;
     JButton redoBtn;
     ButtonGroup bg;
-    JRadioButton r1, r2, r3, r4, r5;
+    JRadioButton r1, r2, r3, r4, r5, r6;
+    JSpinner fractalDepth;
 
     ButtonGroup colorBg;
     JRadioButton blackBtn, redBtn, blueBtn, greenBtn;
@@ -33,12 +34,20 @@ public class Paint4 extends JFrame {
         p.r3 = new JRadioButton("四角");
         p.r4 = new JRadioButton("線");
         p.r5 = new JRadioButton("楕円");
+        p.r6 = new JRadioButton("フラクタル");
         p.bg = new ButtonGroup();
         p.bg.add(p.r1);
         p.bg.add(p.r2);
         p.bg.add(p.r3);
         p.bg.add(p.r4);
         p.bg.add(p.r5);
+        p.bg.add(p.r6);
+        p.fractalDepth = new JSpinner(new SpinnerNumberModel(
+                Fractal.DEFAULT_DEPTH, 0, Fractal.MAX_DEPTH, 1));
+        p.fractalDepth.setMaximumSize(new Dimension(Short.MAX_VALUE,
+                p.fractalDepth.getPreferredSize().height));
+        JLabel depthLabel = new JLabel("再帰深度");
+        depthLabel.setLabelFor(p.fractalDepth);
         p.blackBtn = new JRadioButton("黒",true);
         p.redBtn = new JRadioButton("赤");
         p.blueBtn = new JRadioButton("青");
@@ -65,8 +74,11 @@ public class Paint4 extends JFrame {
         toolBar.add(p.r3);
         toolBar.add(p.r4);
         toolBar.add(p.r5);
-        
-        toolBar.addSeparator(new Dimension(0,200));
+        toolBar.add(p.r6);
+        toolBar.add(depthLabel);
+        toolBar.add(p.fractalDepth);
+
+        toolBar.addSeparator(new Dimension(0,20));
         toolBar.add(p.clearBtn);
         toolBar.add(p.endBtn);
         toolBar.add(p.undoBtn);

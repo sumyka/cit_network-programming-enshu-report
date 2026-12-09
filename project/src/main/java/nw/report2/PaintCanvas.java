@@ -46,6 +46,10 @@ public class PaintCanvas extends JPanel implements MouseListener,
         } else if(p4.r5.isSelected()){ // 楕円
             mode = 2;
             obj = new Ellipse();
+        } else if(p4.r6.isSelected()){ // フラクタル
+            mode = 2;
+            // 描画開始時の深度を図形に保持する
+            obj = new Fractal((Integer)p4.fractalDepth.getValue());
         }
         
         if(obj != null) {
@@ -84,11 +88,13 @@ public class PaintCanvas extends JPanel implements MouseListener,
         y = p.getY();
         if(mode == 1) obj.moveto(x, y);
         else if(mode == 2) obj.setWH(x - obj.x, y - obj.y);
-        if(mode >= 1){
+        // 移動を伴わないフラクタルのクリックは履歴に追加しない
+        boolean fractalClick = obj instanceof Fractal && obj.w == 0 && obj.h == 0;
+        if(mode >= 1 && !fractalClick){
             objList.add(obj);
             redoList.clear(); // redoList をクリア
-            obj = null;
         }
+        obj = null;
         mode = 0;
         repaint();
     }
